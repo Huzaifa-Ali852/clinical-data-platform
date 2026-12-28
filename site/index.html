@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Clinical Data Platform</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:24px}
+h1{margin-bottom:4px} a{color:#6cb6ff}
+.big{font-size:96px;font-weight:800;color:#58d68d;text-align:center;margin:8px}
+.step{border:1px solid #30363d;border-radius:12px;padding:14px;margin:10px 0;opacity:0;animation:up .6s forwards}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+small{color:#9da7b3}
+</style>
+<h1>Mini Clinical Data Platform</h1>
+<small>Dumroo Hackathon 2026, Problem 3 · Huzaifa Ali · synthetic data only</small>
+<p>Adults on metformin, with type 2 diabetes, with an HbA1c above 5.7% after their first metformin date:</p>
+<div class="big" id="n">0</div>
+<div class="step" style="animation-delay:.2s"><b>1. Ingest</b><br>Four CSV files loaded into DuckDB.</div>
+<div class="step" style="animation-delay:.6s"><b>2. Clean and log</b><br>1,249 duplicates removed · 70 stop dates blanked · 14,670 units relabelled · 10 rows rejected</div>
+<div class="step" style="animation-delay:1s"><b>3. Protect</b><br>Made-up IDs, shifted dates, names and addresses dropped.</div>
+<div class="step" style="animation-delay:1.4s"><b>4. Query</b><br>Counts only. Fewer than 10 patients is refused.</div>
+<div class="step" style="animation-delay:1.8s"><b>5. Check</b><br>Raw files: 66 · Clean dataset: 66 · MATCH</div>
+<p><a href="https://github.com/Huzaifa-Ali852/clinical-data-platform">Source code</a></p>
+<small>This page shows results from a local run. It is not a live query tool.</small>
+<script>
+let i=0;const t=setInterval(()=>{document.getElementById('n').textContent=++i;if(i===66)clearInterval(t)},30)
+</script>
